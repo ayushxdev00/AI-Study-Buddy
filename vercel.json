@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/tutor.py": {
+      "maxDuration": 60
+    }
+  }
+}
