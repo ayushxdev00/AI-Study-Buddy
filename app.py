@@ -77,7 +77,8 @@ class Handler(SimpleHTTPRequestHandler):
             if path not in table_fields: return self.send_json({"error":"Not found"},404)
             table, fields = table_fields[path]
             values = [data.get(f) for f in fields]
-            if any(v is None or str(v).strip()=="" for v in values): return self.send_json({"error":"All fields are required."},400)
+            if any(v is None or (str(v).strip()=="" and not (table=="tasks" and fields.index(f)==1)) for f,v in zip(fields,values)): return self.send_json({"error":"All required fields must be filled in."},400)
+            if table == "tasks" and not str(values[1]).strip(): values[1] = None
             if table == "quiz_scores":
                 values[1]=int(values[1])
                 if not 0 <= values[1] <= 100: return self.send_json({"error":"Score must be 0–100."},400)
